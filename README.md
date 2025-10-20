@@ -30,7 +30,7 @@ Dự án này là một component **Matching Question** (Câu hỏi ghép nối)
 ### Bước 1: Clone repository
 
 ```bash
-git clone https://github.com/HoangTuan2112/home-work
+git clone https://github.com/HoangTuan2112/home-test
 cd homework
 ```
 
