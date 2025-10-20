@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Demo Component Matching (Ghép nối)
 
-## Getting Started
+**Hometest: Junior Frontend Developer (ReactJS)**
 
-First, run the development server:
+---
+
+## 👨‍💻 Thông tin cá nhân
+
+**Họ và tên:** Nguyễn Hoàng Tuấn 
+**Email:** tuanxyz113@gmail.com  
+**GitHub:** https://github.com/HoangTuan2112
+
+---
+
+## 📝 Mô tả dự án
+
+Dự án này là một component **Matching Question** (Câu hỏi ghép nối) được xây dựng bằng **ReactJS** (Next.js 15 với React 19). Component cho phép người dùng ghép nối các mục từ cột trái với cột phải thông qua hai phương thức tương tác:
+
+1. **Click to Match** - Nhấn chọn
+2. **Drag and Drop** - Kéo và thả
+
+
+## 🚀 Hướng dẫn cài đặt và chạy dự án
+
+### Yêu cầu hệ thống
+
+- **Node.js**: >= 18.x
+- **npm** hoặc **yarn** hoặc **pnpm** hoặc **bun**
+
+### Bước 1: Clone repository
+
+```bash
+git clone https://github.com/HoangTuan2112/home-work
+cd homework
+```
+
+### Bước 2: Cài đặt dependencies
+
+```bash
+npm install
+# hoặc
+yarn install
+# hoặc
+pnpm install
+# hoặc
+bun install
+```
+
+### Bước 3: Chạy development server
 
 ```bash
 npm run dev
-# or
+# hoặc
 yarn dev
-# or
+# hoặc
 pnpm dev
-# or
+# hoặc
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Bước 4: Mở trình duyệt
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Mở [http://localhost:3000](http://localhost:3000) để xem kết quả.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 💡 Giải pháp kỹ thuật
 
-To learn more about Next.js, take a look at the following resources:
+### Matching Logic
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Quy tắc ghép nối:**
+1. Một mục bên trái chỉ có thể ghép với một mục bên phải
+2. Một mục bên phải chỉ có thể ghép với một mục bên trái
+3. Khi ghép mới, các ghép nối cũ liên quan sẽ tự động bị xóa
+4. Người dùng có thể xóa các cặp đã ghép bất cứ lúc nào
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### State Management
 
-## Deploy on Vercel
+State được quản lý ở cấp component với `useState` hook. Mỗi khi state thay đổi:
+1. Component tự động re-render
+2. Console log được gọi qua `useEffect`
+3. Callback `onMatchChange` được gọi (nếu có)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🎮 Hướng dẫn sử dụng
+
+### Phương pháp 1: Click to Match
+
+1. Nhấn vào một mục ở **cột trái** → Mục sẽ được highlight màu xanh
+2. Nhấn vào một mục ở **cột phải** → Cặp ghép nối được tạo
+3. Nhấn vào nút **✕** để xóa cặp ghép nối
+
+### Phương pháp 2: Drag and Drop
+
+1. Nhấn giữ chuột vào một mục (trái hoặc phải)
+2. Kéo đến mục muốn ghép ở cột đối diện
+3. Thả chuột để hoàn thành ghép nối
+
+### Xem kết quả
+
+- **Visual**: Xem các cặp đã ghép trong phần "Current Answer State"
+- **JSON**: Xem state dưới dạng JSON format
+- **Console**: Mở DevTools (F12) để xem console logs
+
+
+
+**Cảm ơn đã xem xét dự án của em! 🙏**
